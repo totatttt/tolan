@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loving Homes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- زر فتح أدوات الوصول -->
+<div class="accessibility-btn" onclick="toggleAccessibility()">⚙️</div>
+
+<!-- لوحة أدوات الوصول -->
+<div class="accessibility-panel" id="accessibilityPanel" style="display:none;">
+<button onclick="increaseFont()">تكبير الخط</button>
+<button onclick="decreaseFont()">تصغير الخط</button>
+<button onclick="document.body.style.zoom='150%'">تكبير 150%</button>
+<button onclick="document.body.style.zoom='100%'">إرجاع الحجم</button>
+
+</div>
+
+<!-- زر الهامبرغر -->
+<div class="hamburger" onclick="toggleMenu()">
+<div></div>
+<div></div>
+<div></div>
+</div>
+
+<!-- القائمة -->
+<nav class="menu" id="menu">
+<ul>
+<li><a href="index.html">الصفحة الرئيسية</a></li>
+<li><a href="#">loving homes</a></li>
+<li><a href="services.html">الخدمات</a></li>
+<li><a href="gallery1.html">معرض الصور</a></li>
+<li><a href="v.html">الفيديو</a></li>
+<li><a href="gallery.html">من نحن</a></li>
+<li><a href="reviews.html">آراء العملاء</a></li>
+<li><a href="online-booking.html">الحجز اونلاين</a></li>
+<li><a href="contact.html">اتصل بنا</a></li>
+<li><a href="j.html">جداول يومية</a></li>
+
+</ul>
+</nav>
+
+<!-- الشعار -->
+<div class="logo-container">
+<img src="logo.png" alt="Loving Homes Logo" class="logo">
+</div>
+
+<!-- القسم الرئيسي -->
+<section class="hero">
+
+<h1>Welcome to Loving Homes</h1>
+
+<main>
+<p class="description">
+في Loving Homes نحن نؤمن أن الحيوانات الأليفة جزء من العائلة ❤️
+نوفر بيئة آمنة مليئة بالحب والرعاية والاهتمام لضمان راحة وسعادة حيوانك الأليف.
+</p>
+</main>
+
+<a href="contact.html" class="contact-btn">تواصل معنا</a>
+
+</section>
+
+<!-- الفوتر -->
+<footer>
+<div class="footer-content">
+<p>📍 هونج كونج - الصين</p>
+<p>📞 0790000000</p>
+<p>✉️ info@lovinghomes.com</p>
+<p>© 2026 Loving Homes - جميع الحقوق محفوظة</p>
+</div>
+</footer>
+
+<script>
+
+let fontSize = 100;
+
+function increaseFont() {
+fontSize += 10;
+document.body.style.fontSize = fontSize + "%";
+}
+
+function decreaseFont() {
+fontSize -= 10;
+if (fontSize < 60) fontSize = 60;
+document.body.style.fontSize = fontSize + "%";
+}
+
+function toggleAccessibility() {
+let panel = document.getElementById("accessibilityPanel");
+
+if (panel.style.display === "none") {
+panel.style.display = "block";
+} else {
+panel.style.display = "none";
+}
+}
+
+function toggleMenu() {
+document.getElementById("menu").classList.toggle("active");
+}
+
+/* قارئ الشاشة */
+
+let speech;
+
+function readContent(){
+
+window.speechSynthesis.cancel();
+
+let text = document.body.innerText;
+
+speech = new SpeechSynthesisUtterance(text);
+
+speech.lang = "ar-SA";
+speech.rate = 1;
+speech.pitch = 1;
+
+let voices = speechSynthesis.getVoices();
+
+for(let i=0;i<voices.length;i++){
+
+if(voices[i].lang.includes("ar")){
+speech.voice = voices[i];
+break;
+}
+
+}
+
+window.speechSynthesis.speak(speech);
+
+}
+
+function stopReading(){
+window.speechSynthesis.cancel();
+}
+
+</script>
+
+</body>
+</html>
+

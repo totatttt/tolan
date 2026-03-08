@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جدول الأنشطة</title>
+    <!-- ربط CSS الموقع الأساسي -->
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <!-- زر الهامبرغر -->
+    <div class="hamburger" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <!-- القائمة -->
+    <nav class="menu" id="menu">
+        <ul>
+            <li><a href="index.html">الصفحة الرئيسية</a></li>
+            <li><a href="#">loving homes</a></li>
+            <li><a href="services.html">الخدمات</a></li>
+            <li><a href="gallery1.html">معرض الصور </a></li>
+            <li><a href="v.html">الفيديو </a></li>
+            <li><a href="gallery.html">من نحن </a></li>
+            <li><a href="reviews.html">اراء العملاء</a></li>
+            <li><a href="online-booking.html">الحجز اونلاين</a></li>
+            <li><a href="contact.html">اتصل بنا</a></li>
+            <li><a href="j.html"> جداول يومية </a></li>
+          
+        </ul>
+    </nav>
+    <!-- محتوى الجدول -->
+    <div class="schedule-page">
+        <h1>جدول الأنشطة</h1>
+
+        <h2>الأسبوع الحالي</h2>
+        <table class="schedule-table">
+            <tr>
+                <th>اليوم</th>
+                <th>الأنشطة</th>
+            </tr>
+            <tr>
+                <td>السبت</td>
+                <td><span>تمشية الصباح</span>تدريب الطاعة</td>
+            </tr>
+            <tr>
+                <td>الأحد</td>
+                <td><span>لعب جماعي</span>تنظيف وصحة</td>
+            </tr>
+            <tr>
+                <td>الاثنين</td>
+                <td><span>تمارين عقلية</span>استراحة</td>
+            </tr>
+            <tr>
+                <td>الثلاثاء</td>
+                <td><span>لعب مع الكلاب الأخرى</span>تغذية خاصة</td>
+            </tr>
+            <tr>
+                <td>الأربعاء</td>
+                <td><span>جلسة تدريب</span>تمشية مسائية</td>
+            </tr>
+            <tr>
+                <td>الخميس</td>
+                <td><span>لعب جماعي</span>فحص صحة سريع</td>
+            </tr>
+            <tr>
+                <td>الجمعة</td>
+                <td><span>استراحة</span>تغذية</td>
+            </tr>
+        </table>
+
+        <h2>جدول الشهر</h2>
+        <table class="schedule-table">
+            <tr>
+                <th>التاريخ</th>
+                <th>الأنشطة</th>
+            </tr>
+            <tr>
+                <td>1 مارس</td>
+                <td>جلسة تصوير + تدريب</td>
+            </tr>
+            <tr>
+                <td>2 مارس</td>
+                <td>لعب جماعي + استراحة</td>
+            </tr>
+            <tr>
+                <td>3 مارس</td>
+                <td>تمشية طويلة + تدريب الطاعة</td>
+            </tr>
+            <tr>
+                <td>4 مارس</td>
+                <td>جلسة تدريب + فحص صحة</td>
+            </tr>
+            <tr>
+                <td>5 مارس</td>
+                <td>لعب جماعي + ألعاب عقلية</td>
+            </tr>
+            <!-- أكمل باقي أيام الشهر -->
+        </table>
+    </div>
+
+    <!-- JavaScript للتفاعل -->
+    <script>
+        // إضافة تفاعل عند الضغط على أي خلية نشاط
+        const cells = document.querySelectorAll('.schedule-table td');
+
+        cells.forEach(cell => {
+            cell.addEventListener('click', () => {
+                alert("تفاصيل النشاط: " + cell.innerText);
+            });
+        });
+    </script>
+
+<script>
+    const menu = document.getElementById("menu");
+
+    images.forEach(img => {
+        img.addEventListener("click", () => {
+            lightbox.style.display = "flex";
+            lightboxImg.src = img.src;
+        });
+    });
+
+    function closeImage() {
+        lightbox.style.display = "none";
+    }
+
+    function toggleMenu() {
+        menu.classList.toggle("active");
+    }
+</script>
+</body>
+</html>

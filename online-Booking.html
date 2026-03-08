@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحجز أونلاين - Loving Homes</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="accessibility.js"></script>
+</head>
+<body class="booking-page">
+
+    <!-- زر الهامبرغر -->
+    <div class="hamburger" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <!-- القائمة -->
+    <nav class="menu" id="menu">
+        <ul>
+            <li><a href="index.html">الصفحة الرئيسية</a></li>
+            <li><a href="#">loving homes</a></li>
+            <li><a href="services.html">الخدمات</a></li>
+            <li><a href="gallery1.html">معرض الصور </a></li>
+            <li><a href="v.html">الفيديو </a></li>
+            <li><a href="gallery.html">من نحن </a></li>
+            <li><a href="reviews.html">اراء العملاء</a></li>
+            <li><a href="online-booking.html">الحجز اونلاين</a></li>
+            <li><a href="contact.html">اتصل بنا</a></li>
+             <li><a href="j.html"> جداول يومية </a></li>
+        </ul>
+    </nav>
+    <section class="page-header">
+        <h1>الحجز أونلاين</h1>
+        <p>جاوب على الأسئلة التالية لإتمام الحجز</p>
+    </section>
+
+    <section class="booking-form-section">
+        <form class="booking-form">
+
+            <label for="owner-name">اسم المالك</label>
+            <input type="text" id="owner-name" name="owner-name" placeholder="ادخل اسمك" required>
+
+            <label for="phone">رقم الهاتف</label>
+            <input type="tel" id="phone" name="phone" placeholder="ادخل رقم الهاتف" required>
+
+            <label for="dog-type">نوع الكلب</label>
+            <input type="text" id="dog-type" name="dog-type" placeholder="مثل: جولدن رتريفر" required>
+
+            <label for="dog-age">العمر</label>
+            <input type="number" id="dog-age" name="dog-age" placeholder="ادخل عمر الكلب بالسنوات" required>
+
+            <label for="package">اختيار الحزمة</label>
+            <select id="package" name="package" required>
+                <option value="">-- اختر الحزمة --</option>
+                <option value="classic">الحزمة الكلاسيكية</option>
+                <option value="day">حزمة اليوم</option>
+                <option value="premium">الحزمة المميزة</option>
+            </select>
+
+            <label for="checkin">تاريخ الدخول</label>
+            <input type="date" id="checkin" name="checkin" required>
+
+            <label for="checkout">تاريخ الخروج</label>
+            <input type="date" id="checkout" name="checkout" required>
+
+            <label for="notes">ملاحظات</label>
+            <textarea id="notes" name="notes" placeholder="أي ملاحظات إضافية" rows="4"></textarea>
+
+            <button type="submit" class="contact-btn">تأكيد الحجز</button>
+
+        </form>
+    </section>
+
+<script>
+    const menu = document.getElementById("menu");
+
+    images.forEach(img => {
+        img.addEventListener("click", () => {
+            lightbox.style.display = "flex";
+            lightboxImg.src = img.src;
+        });
+    });
+
+    function closeImage() {
+        lightbox.style.display = "none";
+    }
+
+    // ✅ هاي الدالة الناقصة
+    function toggleMenu() {
+        menu.classList.toggle("active");
+    }
+</script>
+</body>
+</html>

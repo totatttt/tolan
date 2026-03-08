@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الفيديوهات و الصوتيتات - Loving Homes</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="accessibility.js"></script>
+</head>
+<body class="videos-page">
+
+    <!-- زر الهامبرغر -->
+    <div class="hamburger" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <!-- القائمة -->
+    <nav class="menu" id="menu">
+        <ul>
+            <li><a href="index.html">الصفحة الرئيسية</a></li>
+            <li><a href="#">loving homes</a></li>
+            <li><a href="services.html">الخدمات</a></li>
+            <li><a href="gallery1.html">معرض الصور </a></li>
+            <li><a href="v.html">الفيديو </a></li>
+            <li><a href="gallery.html">من نحن </a></li>
+            <li><a href="reviews.html">اراء العملاء</a></li>
+            <li><a href="online-booking.html">الحجز اونلاين</a></li>
+            <li><a href="contact.html">اتصل بنا</a></li>
+             <li><a href="j.html"> جداول يومية </a></li>
+        </ul>
+    </nav>
+    <section class="page-header">
+        <h1>الفيديوهات و الصوتيات </h1>
+        <p>استمتعوا بمشاهدة  لحظات الحيوانات الأليفة و اصواتهم في Loving Homes</p>
+    </section>
+ 
+    <section class="video-gallery">
+        <div class="video-container">
+            <video controls>
+                <source src="v1.mp4" type="video/mp4">
+                
+            </video>
+        </div>
+      <section class="audio-gallery">
+    <div class="audio-container">
+        <p>بودكاست 1:   موسيقى لاسترخاء الكلاب </p>
+        <audio id="audio1" src="ss.mp3"></audio>
+        <button class="audio-btn" onclick="toggleAudio('audio1')">تشغيل / إيقاف</button>
+    </div>
+
+    <div class="audio-container">
+        <p>بودكاست 2:   صوت احد الكلاب اثناء اللعب </p>
+        <audio id="audio2" src="s.mp3"></audio>
+        <button class="audio-btn" onclick="toggleAudio('audio2')">تشغيل / إيقاف</button>
+    </div>
+
+    <div class="audio-container">
+        <p>بودكاست 3:  صوت جرو صغير </p>
+        <audio id="audio3" src="s1.mp3"></audio>
+        <button class="audio-btn" onclick="toggleAudio('audio3')">تشغيل / إيقاف</button>
+    </div>
+</section>
+
+<script>
+function toggleAudio(audioId) {
+    const audio = document.getElementById(audioId);
+    if(audio.paused){
+        audio.play();
+    } else {
+        audio.pause();
+    }
+}
+</script>
+    </section>
+
+<script>
+    const menu = document.getElementById("menu");
+
+    images.forEach(img => {
+        img.addEventListener("click", () => {
+            lightbox.style.display = "flex";
+            lightboxImg.src = img.src;
+        });
+    });
+
+    function closeImage() {
+        lightbox.style.display = "none";
+    }
+
+    // ✅ هاي الدالة الناقصة
+    function toggleMenu() {
+        menu.classList.toggle("active");
+    }
+    
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>من نحن - Loving Homes</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="accessibility.js"></script>
+</head>
+<body class="about-page">
+
+    <!-- زر الهامبرغر -->
+    <div class="hamburger" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <!-- القائمة -->
+    <nav class="menu" id="menu">
+        <ul>
+            <li><a href="index.html">الصفحة الرئيسية</a></li>
+            <li><a href="#">loving homes</a></li>
+            <li><a href="services.html">الخدمات</a></li>
+            <li><a href="gallery1.html">معرض الصور </a></li>
+            <li><a href="v.html">الفيديو </a></li>
+            <li><a href="gallery.html">من نحن </a></li>
+            <li><a href="reviews.html">اراء العملاء</a></li>
+            <li><a href="online-booking.html">الحجز اونلاين</a></li>
+            <li><a href="contact.html">اتصل بنا</a></li>
+
+        </ul>
+    </nav>
+    <section class="page-header">
+        <h1>من نحن</h1>
+        <p>اكتشفوا قصة Loving Homes ورؤيتنا في رعاية الحيوانات الأليفة</p>
+    </section>
+
+    <section class="about-content">
+        <p>
+            تأسست Loving Homes في قلب هونج كونج، الصين، بهدف توفير بيئة آمنة ومريحة للحيوانات الأليفة.  
+            نحن نؤمن أن كل حيوان أليف يستحق الحب والاهتمام كما لو كان جزءاً من العائلة.  
+        </p>
+        <p>
+            فريقنا مكون من خبراء رعاية الحيوانات، ومربيين، وأطباء بيطريين متخصصين،  
+            يعملون معاً لضمان راحة وسعادة حيواناتكم في كل يوم.  
+        </p>
+        <p>
+            منذ تأسيسنا، نقدم خدمات شاملة تشمل الرعاية اليومية، التوصيل، العناية، المشي، والخدمات البيطرية 24 ساعة.  
+            نسعى دوماً لتطوير خدماتنا وابتكار برامج جديدة لتلبية احتياجات جميع أنواع الحيوانات الأليفة.  
+        </p>
+    </section>
+
+<script>
+    const menu = document.getElementById("menu");
+
+    images.forEach(img => {
+        img.addEventListener("click", () => {
+            lightbox.style.display = "flex";
+            lightboxImg.src = img.src;
+        });
+    });
+
+    function closeImage() {
+        lightbox.style.display = "none";
+    }
+
+    // ✅ هاي الدالة الناقصة
+    function toggleMenu() {
+        menu.classList.toggle("active");
+    }
+</script>
+</body>
+</html>

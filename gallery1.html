@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض الصور - Loving Homes</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="accessibility.js"></script>
+</head>
+<body class="gallery-page">
+
+    <!-- زر الهامبرغر -->
+    <div class="hamburger" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <!-- القائمة -->
+    <nav class="menu" id="menu">
+        <ul>
+            <li><a href="index.html">الصفحة الرئيسية</a></li>
+            <li><a href="#">loving homes</a></li>
+            <li><a href="services.html">الخدمات</a></li>
+            <li><a href="gallery1.html">معرض الصور </a></li>
+            <li><a href="v.html">الفيديو </a></li>
+            <li><a href="gallery.html">من نحن </a></li>
+            <li><a href="reviews.html">اراء العملاء</a></li>
+            <li><a href="online-booking.html">الحجز اونلاين</a></li>
+            <li><a href="contact.html">اتصل بنا</a></li>
+
+        </ul>
+    </nav>
+    <section class="page-header">
+        <h1>معرض الصور</h1>
+        <p>بعض اللحظات الجميلة من رعاية كلابنا</p>
+    </section>
+
+    <section class="gallery">
+        <img src="e1.jpg" alt="dog">
+        <img src="e2.jpg" alt="dog">
+        <img src="p1.jpg" alt="dog">
+        <img src="p2.jpg" alt="dog">
+        <img src="s1.jpg" alt="dog">
+        <img src="s2.jpg" alt="dog">
+    </section>
+
+    <!-- نافذة تكبير الصورة -->
+    <div id="lightbox" class="lightbox">
+        <span class="close" onclick="closeImage()"></span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <script>
+        const images = document.querySelectorAll(".gallery img");
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightbox-img");
+
+        images.forEach(img => {
+            img.addEventListener("click", () => {
+                lightbox.style.display = "flex";
+                lightboxImg.src = img.src;
+            });
+        });
+
+        function closeImage() {
+            lightbox.style.display = "none";
+        }
+        
+    </script>
+<script>
+    const menu = document.getElementById("menu");
+
+    images.forEach(img => {
+        img.addEventListener("click", () => {
+            lightbox.style.display = "flex";
+            lightboxImg.src = img.src;
+        });
+    });
+
+    function closeImage() {
+        lightbox.style.display = "none";
+    }
+
+    function toggleMenu() {
+        menu.classList.toggle("active");
+    }
+</script>
+</body>
+</html>

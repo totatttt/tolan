@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اراء العملاء - Loving Homes</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="accessibility.js"></script>
+</head>
+<body class="reviews-page">
+
+    <!-- زر الهامبرغر -->
+    <div class="hamburger" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <!-- القائمة -->
+    <nav class="menu" id="menu">
+        <ul>
+            <li><a href="index.html">الصفحة الرئيسية</a></li>
+            <li><a href="#">loving homes</a></li>
+            <li><a href="services.html">الخدمات</a></li>
+            <li><a href="gallery1.html">معرض الصور </a></li>
+            <li><a href="v.html">الفيديو </a></li>
+            <li><a href="gallery.html">من نحن </a></li>
+            <li><a href="reviews.html">اراء العملاء</a></li>
+            <li><a href="online-booking.html">الحجز اونلاين</a></li>
+            <li><a href="contact.html">اتصل بنا</a></li>
+             <li><a href="j.html"> جداول يومية </a></li>
+        </ul>
+    </nav>
+    <section class="page-header">
+        <h1>اراء العملاء</h1>
+        <p>قيم الموقع وأضف رأيك!</p>
+    </section>
+
+    <!-- تقييم النجوم التفاعلي -->
+    <section class="interactive-rating">
+        <p>تقييم الموقع:</p>
+        <div class="stars">
+            <span class="star" data-value="1">★</span>
+            <span class="star" data-value="2">★</span>
+            <span class="star" data-value="3">★</span>
+            <span class="star" data-value="4">★</span>
+            <span class="star" data-value="5">★</span>
+        </div>
+        <p id="rating-value">لم يتم التقييم بعد</p>
+    </section>
+
+    <!-- تعليقات العملاء -->
+    <section class="comments">
+        <div class="comment-box">
+            <p><strong>سارة:</strong> خدمة ممتازة وحيواناتنا الأليفة كانت سعيدة جداً!</p>
+        </div>
+        <div class="comment-box">
+            <p><strong>محمد:</strong> فريق رائع ومتعاون، أنصح بشدة بهذا المكان.</p>
+        </div>
+    </section>
+
+    <!-- إضافة تعليق جديد -->
+    <section class="add-comment">
+        <h2>أضف تعليقك</h2>
+        <form class="comment-form" onsubmit="addComment(event)">
+            <input type="text" id="comment-name" placeholder="اسمك" required>
+            <textarea id="comment-text" placeholder="اكتب تعليقك هنا" rows="4" required></textarea>
+            <button type="submit" class="contact-btn">أرسل التعليق</button>
+        </form>
+    </section>
+
+    <script>
+        // النجوم التفاعلية
+        const stars = document.querySelectorAll('.star');
+        const ratingValue = document.getElementById('rating-value');
+        let selectedRating = 0;
+
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                selectedRating = star.getAttribute('data-value');
+                updateStars(selectedRating);
+                ratingValue.textContent = `تقييمك: ${selectedRating} / 5`;
+            });
+        });
+
+        function updateStars(rating) {
+            stars.forEach(star => {
+                if(star.getAttribute('data-value') <= rating){
+                    star.style.color = '#ffcc00';
+                } else {
+                    star.style.color = '#ccc';
+                }
+            });
+        }
+
+        // إضافة تعليق تفاعلي
+        function addComment(e) {
+            e.preventDefault();
+            const name = document.getElementById('comment-name').value;
+            const text = document.getElementById('comment-text').value;
+
+            const commentSection = document.querySelector('.comments');
+            const newComment = document.createElement('div');
+            newComment.classList.add('comment-box');
+            newComment.innerHTML = `<p><strong>${name}:</strong> ${text}</p>`;
+            commentSection.appendChild(newComment);
+
+            // إعادة تعيين النموذج
+            e.target.reset();
+        }
+    </script>
+
+<script>
+    const menu = document.getElementById("menu");
+
+    images.forEach(img => {
+        img.addEventListener("click", () => {
+            lightbox.style.display = "flex";
+            lightboxImg.src = img.src;
+        });
+    });
+
+    function closeImage() {
+        lightbox.style.display = "none";
+    }
+
+    // ✅ هاي الدالة الناقصة
+    function toggleMenu() {
+        menu.classList.toggle("active");
+    }
+</script>
+</body>
+</html>
